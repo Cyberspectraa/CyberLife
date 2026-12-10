@@ -1,13 +1,13 @@
 {
-  "release": "0.1.0-alpha.7",
+  "release": "0.1.0-alpha.8",
   "minecraft": "1.20.1",
   "forge": "47.4.10",
   "modules": [
     {
       "name": "CyberNpc",
       "id": "cybernpc",
-      "version": "0.45.24",
-      "commit": "d593de49226ba1f1fe2fd95604247358291c841a",
+      "version": "0.45.25",
+      "commit": "65fe324b0fd9135794f5c87f7c04a6ce3e9a708a",
       "gradle": "8.8",
       "jarPattern": "CyberNpc-*.jar"
     },
@@ -22,8 +22,8 @@
     {
       "name": "CyberClasses",
       "id": "cyberclasses",
-      "version": "0.2.1-alpha.16",
-      "commit": "28e441a90d6fa17da4324abc86154a8866044902",
+      "version": "0.2.1-alpha.17",
+      "commit": "161f575399e1c439073c0c0b3ee9ba5287633855",
       "gradle": "8.8",
       "jarPattern": "cyberclasses-*.jar"
     },
