@@ -1,37 +1,37 @@
 {
-  "release": "0.1.0-alpha.3",
+  "release": "0.1.0-alpha.4",
   "minecraft": "1.20.1",
   "forge": "47.4.10",
   "modules": [
     {
       "name": "CyberNpc",
       "id": "cybernpc",
-      "version": "0.45.20",
-      "commit": "e61c070e34f1792a13369e0be6bfc11415ae00b7",
+      "version": "0.45.21",
+      "commit": "c908cd82c9322f4c7523cb4fe6ccef29b0e7e0a3",
       "gradle": "8.8",
       "jarPattern": "CyberNpc-*.jar"
     },
     {
       "name": "CyberRaces",
       "id": "cyberraces",
-      "version": "0.3.2-alpha.80",
-      "commit": "70b54d4ed3acb56b1113fd4bc5dc530d0b5c1564",
+      "version": "0.3.2-alpha.81",
+      "commit": "64e568bc17fb206ecea0d5ea6416ed6bbe7e703e",
       "gradle": "8.1.1",
       "jarPattern": "cyberraces-*.jar"
     },
     {
       "name": "CyberClasses",
       "id": "cyberclasses",
-      "version": "0.2.1-alpha.15",
-      "commit": "93c3a968aa7db93bb1f30e168777383329599898",
+      "version": "0.2.1-alpha.16",
+      "commit": "28e441a90d6fa17da4324abc86154a8866044902",
       "gradle": "8.8",
       "jarPattern": "cyberclasses-*.jar"
     },
     {
       "name": "CyberQuest",
       "id": "cyberquest",
-      "version": "0.3.0-alpha.27",
-      "commit": "2a0854b2004c1c4e96fa186d49395c7b137e92c4",
+      "version": "0.3.0-alpha.28",
+      "commit": "9cf3ac9d58d935f7eee67a97624608bb55399588",
       "gradle": "8.8",
       "jarPattern": "CyberQuest-*.jar"
     }
