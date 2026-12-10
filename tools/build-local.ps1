@@ -16,14 +16,22 @@ function Run-Git {
     if ($LASTEXITCODE -ne 0) { throw "Git failed: $($Arguments -join ' ')" }
 }
 
+function Test-Python {
+    param([string] $Exe, [string[]] $Prefix, [string] $Code)
+    # Windows PowerShell can wrap native stderr in an error record.
+    # A missing module is an expected probe result, not a fatal build error.
+    $ErrorActionPreference = 'Continue'
+    & $Exe @Prefix -c $Code 2>$null | Out-Null
+    return ($LASTEXITCODE -eq 0)
+}
+
 function Ensure-QuestPython {
     # Reuse an installed Pillow if available. Otherwise use a private venv,
     # never change global Python packages or the feature repositories.
     $venv = Join-Path $cache 'quest-python'
     $venvPython = Join-Path $venv 'Scripts\python.exe'
     if (Test-Path -LiteralPath $venvPython) {
-        & $venvPython -c 'from PIL import Image' 2>$null
-        if ($LASTEXITCODE -eq 0) { $env:PYTHON = $venvPython; return }
+        if (Test-Python -Exe $venvPython -Prefix @() -Code 'from PIL import Image') { $env:PYTHON = $venvPython; return }
     }
     $launchers = @()
     if (Get-Command py -ErrorAction SilentlyContinue) { $launchers += @{exe='py'; prefix=@('-3')} }
@@ -31,11 +39,9 @@ function Ensure-QuestPython {
     $selected = $null
     foreach ($launcher in $launchers) {
         $prefix = $launcher.prefix
-        & $launcher.exe @prefix -c 'import sys; assert sys.version_info.major == 3; print(sys.executable)' 2>$null
-        if ($LASTEXITCODE -ne 0) { continue }
+        if (-not (Test-Python -Exe $launcher.exe -Prefix $prefix -Code 'import sys; assert sys.version_info.major == 3')) { continue }
         if ($null -eq $selected) { $selected = $launcher }
-        & $launcher.exe @prefix -c 'from PIL import Image' 2>$null
-        if ($LASTEXITCODE -eq 0) { return }
+        if (Test-Python -Exe $launcher.exe -Prefix $prefix -Code 'from PIL import Image') { return }
     }
     if ($null -eq $selected) {
         throw 'CyberQuest texture generation needs Python 3. Install it with: winget install -e --id Python.Python.3.12 ; reopen PowerShell and rerun.'
@@ -81,7 +87,7 @@ try {
                 Run-Git -Arguments @('init','--bare',$gitCache)
             }
             # Fetch exactly the locked commit. Existing sibling checkouts are untouched.
-            & git -C $gitCache cat-file -e "$($m.commit)^{commit}" 2>$null
+            & git -C $gitCache rev-parse --verify --quiet "$($m.commit)^{commit}" | Out-Null
             if ($LASTEXITCODE -ne 0) {
                 $url = "https://github.com/Cyberspectraa/$($m.name).git"
                 Run-Git -Arguments @('-C',$gitCache,'fetch','--no-tags','--depth=1',$url,$m.commit)
@@ -119,6 +125,8 @@ try {
     }
     Write-Host "SUCCESS: $output" -ForegroundColor Green
     Write-Host 'Use this JAR INSTEAD OF the four standalone gameplay JARs, on both client and server.'
+    # Logs and successful compiled modules are retained; remove disposable build trees.
+    Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue
 } catch {
     Write-Host "BUILD FAILED: $($_.Exception.Message)" -ForegroundColor Red
     Write-Host 'Share build-local.log and the relevant logs\*.log.'
