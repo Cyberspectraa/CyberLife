@@ -1,3 +1,21 @@
-# CyberLife
+# CyberLife — unified gameplay distribution
 
-Unified local-build distribution for CyberSpectra gameplay modules. Development happens on `development-no-actions`. This repository does not run GitHub Actions.
+Minecraft Forge 1.20.1 / JDK 17. CyberLife combines CyberNpc, CyberRaces, CyberClasses and CyberQuest in one physical JAR; CyberServer stays separate. No GitHub Actions.
+
+## Build on Windows
+
+Clone or pull the `development-no-actions` branch and run `build-local.bat`. Git and Temurin JDK 17 must be on PATH. CyberQuest may also require Python 3 for its texture generator; the launcher can install Pillow in an isolated local virtual environment if needed. The existing Gradle launchers verify official Gradle downloads.
+
+The output is `CyberLife.jar`. Install on both client and server, **instead of** CyberNpc.jar, CyberRaces.jar, CyberClasses.jar and CyberQuest.jar. Keep the old jars outside the mods folder as a rollback. Keep CyberServer on the dedicated server. Retain required third-party mods (Pehkui, Photon and their dependencies). Do not load both the bundle and its standalone components.
+
+## Feature development
+
+The four source repositories remain authoritative. `modules.lock.json` pins each tested candidate's source commit, module version and Gradle version. Update a feature in its own repository, then advance the corresponding lock entry here and bump the CyberLife release. Builds fetch exact commits into isolated Git caches, build each feature with its original ForgeGradle/reobfuscation setup, and reuse previously successful module JARs by commit and SHA-256. Use `build-local.bat -Rebuild` to bypass the artifact cache.
+
+The packager preserves all four Forge mod IDs, asset namespaces, Java package names, networking, and dependency declarations; it merges the four mods.toml bodies, preserves the production MixinConfigs manifest and refmap, and rejects conflicting resources or unsupported nested/signed/modular JARs. Pack metadata is replaced with a shared format-15 resource description. No IDs are renamed. Forge will still show four internal gameplay mod entries; CyberLife is the one distributable file. No separate cyberlife registry namespace has been introduced.
+
+Existing feature source directories and CyberServer are not modified by builds. Work files and module logs remain locally available for diagnosis. Source pins are fixed, but upstream Gradle dependencies and downloaded generated assets may still change.
+
+## Status
+
+Initial integration candidate, **not yet compiled or tested in Minecraft**. Validate both client and dedicated server loading, all four internal mod IDs, character creation, class selection, dialogue/trades, quests and the Rift/intro. Back up a test world and check existing player and NPC data. Do not replace a live server before testing. A future season profile system is outside this integration change.
