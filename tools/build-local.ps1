@@ -101,10 +101,21 @@ try {
             }
             $script = Join-Path $source 'tools\build-local.ps1'
             $log = Join-Path $source 'build-local.log'
-            & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $script -GradleVersion $m.gradle -ModName $m.name -JarPattern $m.jarPattern
-            $buildExit = $LASTEXITCODE
+            # Windows PowerShell transcripts can omit native Gradle output.
+            # Capture the child process streams directly and keep its transcript separately.
+            $rawLog = Join-Path $logs ($m.name + '.log')
+            $previousPreference = $ErrorActionPreference
+            try {
+                $ErrorActionPreference = 'Continue'
+                & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $script -GradleVersion $m.gradle -ModName $m.name -JarPattern $m.jarPattern 2>&1 |
+                    ForEach-Object { $_.ToString() } |
+                    Tee-Object -FilePath $rawLog
+                $buildExit = $LASTEXITCODE
+            } finally {
+                $ErrorActionPreference = $previousPreference
+            }
             if (Test-Path -LiteralPath $log) {
-                Copy-Item -LiteralPath $log -Destination (Join-Path $logs ($m.name + '.log')) -Force
+                Copy-Item -LiteralPath $log -Destination (Join-Path $logs ($m.name + '.transcript.log')) -Force
             }
             if ($buildExit -ne 0) { throw "$($m.name) build failed. See logs\$($m.name).log." }
             $built = Join-Path $source ($m.name + '.jar')
