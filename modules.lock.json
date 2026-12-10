@@ -1,13 +1,13 @@
 {
-  "release": "0.1.0-alpha.5",
+  "release": "0.1.0-alpha.6",
   "minecraft": "1.20.1",
   "forge": "47.4.10",
   "modules": [
     {
       "name": "CyberNpc",
       "id": "cybernpc",
-      "version": "0.45.22",
-      "commit": "54017895f2c68cb7843e1ae7b43610497e5fa207",
+      "version": "0.45.23",
+      "commit": "5a902cfb797308c0a83622acb28047c7b01d415b",
       "gradle": "8.8",
       "jarPattern": "CyberNpc-*.jar"
     },
