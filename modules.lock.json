@@ -1,21 +1,21 @@
 {
-  "release": "0.1.0-alpha.18",
+  "release": "0.1.0-alpha.19",
   "minecraft": "1.20.1",
   "forge": "47.4.10",
   "modules": [
     {
       "name": "CyberNpc",
       "id": "cybernpc",
-      "version": "0.45.34",
-      "commit": "937cfd636a32670bc1ae4df7e8d0bab8ea1aed52",
+      "version": "0.45.35",
+      "commit": "40739f9264c57d93a28865c9a5eeabb215f7a048",
       "gradle": "8.8",
       "jarPattern": "CyberNpc-*.jar"
     },
     {
       "name": "CyberRaces",
       "id": "cyberraces",
-      "version": "0.3.2-alpha.83",
-      "commit": "673db955728241cd01fa05e779ec7bc82a56ffee",
+      "version": "0.3.2-alpha.84",
+      "commit": "7daeb1e0fd6c137bfa10a1c2520ce2288e7316dd",
       "gradle": "8.1.1",
       "jarPattern": "cyberraces-*.jar"
     },
