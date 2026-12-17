@@ -1,5 +1,5 @@
 {
-  "release": "0.1.0-alpha.19",
+  "release": "0.1.0-alpha.20",
   "minecraft": "1.20.1",
   "forge": "47.4.10",
   "modules": [
@@ -14,8 +14,8 @@
     {
       "name": "CyberRaces",
       "id": "cyberraces",
-      "version": "0.3.2-alpha.84",
-      "commit": "7daeb1e0fd6c137bfa10a1c2520ce2288e7316dd",
+      "version": "0.3.2-alpha.85",
+      "commit": "93cec35c004baea32bea6ee178d5457531b3a721",
       "gradle": "8.1.1",
       "jarPattern": "cyberraces-*.jar"
     },
