@@ -19,3 +19,9 @@ Existing feature source directories and CyberServer are not modified by builds. 
 ## Status
 
 Initial integration candidate. The standalone packager passed Java 17-targeted compilation and a synthetic four-JAR merge/collision test; the actual Forge module builds and Minecraft runtime have **not** been tested. See `docs/VALIDATION.md`. Validate both client and dedicated server loading, all four internal mod IDs, character creation, class selection, dialogue/trades, quests and the Rift/intro. Back up a test world and check existing player and NPC data. Do not replace a live server before testing. A future season profile system is outside this integration change.
+
+## Unified configuration and Discord (alpha.18)
+
+CyberLife now generates one `config/cyberlife.toml` per installation. First startup imports the old HUD/dialogue TOMLs, retaining them as backups. The server copy controls NPC spawns, town safety, shops and Rift escort settings; client copies control local HUD, dialogue voice and Rift ambience. All defaults preserve prior behaviour. See [configuration guide](https://github.com/Cyberspectraa/CyberNpc/blob/development-no-actions/docs/CYBERLIFE_CONFIG.md).
+
+The optional Discord post office runs inside the separate CyberServer 0.2.10 dedicated-server mod. Private settings remain `config/cyberserver/discord-mail.properties`; never package bot credentials with CyberLife. Existing postal queues are unchanged. [Discord setup](https://github.com/Cyberspectraa/CyberServer/blob/development-no-actions/docs/DISCORD_POST_OFFICE.md).
