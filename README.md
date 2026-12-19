@@ -2,9 +2,15 @@
 
 Minecraft Forge 1.20.1 / JDK 17. CyberLife combines CyberNpc, CyberRaces, CyberClasses and CyberQuest in one physical JAR; CyberServer stays separate. No GitHub Actions.
 
+## Ward protection and upstairs beds (alpha.27)
+
+CyberNpc 0.45.41 protects NPCs and blocks inside an active ward. Players must step outside to fight monsters beyond the edge. Creative operators can still edit the town. [Combat, mining and exceptions](https://github.com/Cyberspectraa/CyberNpc/blob/8d0f25d7d8f87365348c73633a8824b2314ea6c7/docs/WILD_NPC_SPAWN_AREAS.md).
+
+Residents can claim free beds throughout the ward. They try stair approaches when the direct path to another floor fails. Keep a clear landing and a space beside the bed. [Bed claims and test steps](https://github.com/Cyberspectraa/CyberNpc/blob/8d0f25d7d8f87365348c73633a8824b2314ea6c7/docs/NPC_ROUTINES.md). Existing ward corners and valid assignments continue to work.
+
 ## Church respawns, automatic beds and daytime posts (alpha.26)
 
-CyberNpc 0.45.39 brings residents back at the configured intro arrival with the church light after a death. The Main Seven and other Main/Town residents keep their assigned routine. They claim available beds inside the ward within 96 blocks and hold their assigned workplace during the day. Keep the church arrival clear. No additional registration is needed for existing wards and intro points. [Behaviour, exceptions and test steps](https://github.com/Cyberspectraa/CyberNpc/blob/852419b13e4b669cbe2a4f656c60df103ba83626/docs/NPC_ROUTINES.md).
+CyberNpc 0.45.39 brings residents back at the configured intro arrival with the church light after a death. The Main Seven and other Main/Town residents keep their assigned routine. They hold their assigned workplace during the day. Alpha.27 removes the original bed search distance limit. Keep the church arrival clear. No additional registration is needed for existing wards and intro points. [Behaviour, exceptions and test steps](https://github.com/Cyberspectraa/CyberNpc/blob/852419b13e4b669cbe2a4f656c60df103ba83626/docs/NPC_ROUTINES.md).
 
 ## Town walking (alpha.25)
 
