@@ -130,7 +130,9 @@ try {
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $stage)) { throw 'CyberLife packaging failed.' }
     # Replace the previous working output only after all steps succeed.
     if (Test-Path -LiteralPath $output) {
-        [System.IO.File]::Replace($stage,$output,$null)
+        # Windows PowerShell can pass a null string as an invalid empty path.
+        $backup = Join-Path $cache 'CyberLife.previous.jar'
+        [System.IO.File]::Replace($stage, $output, $backup)
     } else {
         [System.IO.File]::Move($stage,$output)
     }

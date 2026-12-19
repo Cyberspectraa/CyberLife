@@ -2,6 +2,12 @@
 
 Minecraft Forge 1.20.1 / JDK 17. CyberLife combines CyberNpc, CyberRaces, CyberClasses and CyberQuest in one physical JAR; CyberServer stays separate. No GitHub Actions.
 
+## Town walking (alpha.25)
+
+CyberNpc 0.45.38 uses the current Spawn Ward for residents and guard patrols. Residents walk to saved daytime spots and beds, taking shorter trips when needed. The courier can leave for deliveries. Wild and zombie NPCs keep their own behaviour. No new setup is needed. Keep the Pope's arrival and wait points, both halves of each bed, and any intended escort route inside the ward. [Routine Tool and in-game checks](https://github.com/Cyberspectraa/CyberNpc/blob/98bc3020bee13621c780f45b925cffb7af564acb/docs/NPC_ROUTINES.md).
+
+On repeat Windows builds the launcher now gives PowerShell an explicit backup path when replacing the output. The previous JAR goes to `.cache/CyberLife.previous.jar`.
+
 ## Spawn Ward (alpha.24)
 
 CyberNpc 0.45.37 adds an operator-only Spawn Ward and removes the blue spawn-town particle curtain. In Creative, place two Spawn Wards at opposite corners. Each dimension supports one independent pair. The entire height is covered, including the two corner columns. Right-click for coordinates. Break a corner to suspend the ward and replace it to resize. [Behaviour and checks](https://github.com/Cyberspectraa/CyberNpc/blob/082468185009db7207e175840274075a163aa750/docs/WILD_NPC_SPAWN_AREAS.md).
