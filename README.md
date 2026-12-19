@@ -2,6 +2,10 @@
 
 Minecraft Forge 1.20.1 / JDK 17. CyberLife combines CyberNpc, CyberRaces, CyberClasses and CyberQuest in one physical JAR; CyberServer stays separate. No GitHub Actions.
 
+## Church respawns, automatic beds and daytime posts (alpha.26)
+
+CyberNpc 0.45.39 brings residents back at the configured intro arrival with the church light after a death. The Main Seven and other Main/Town residents keep their assigned routine. They claim available beds inside the ward within 96 blocks and hold their assigned workplace during the day. Keep the church arrival clear. No additional registration is needed for existing wards and intro points. [Behaviour, exceptions and test steps](https://github.com/Cyberspectraa/CyberNpc/blob/852419b13e4b669cbe2a4f656c60df103ba83626/docs/NPC_ROUTINES.md).
+
 ## Town walking (alpha.25)
 
 CyberNpc 0.45.38 uses the current Spawn Ward for residents and guard patrols. Residents walk to saved daytime spots and beds, taking shorter trips when needed. The courier can leave for deliveries. Wild and zombie NPCs keep their own behaviour. No new setup is needed. Keep the Pope's arrival and wait points, both halves of each bed, and any intended escort route inside the ward. [Routine Tool and in-game checks](https://github.com/Cyberspectraa/CyberNpc/blob/98bc3020bee13621c780f45b925cffb7af564acb/docs/NPC_ROUTINES.md).
