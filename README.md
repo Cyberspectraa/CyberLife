@@ -2,6 +2,12 @@
 
 Minecraft Forge 1.20.1 / JDK 17. CyberLife combines CyberNpc, CyberRaces, CyberClasses and CyberQuest in one physical JAR; CyberServer stays separate. No GitHub Actions.
 
+## Spawn Ward (alpha.24)
+
+CyberNpc 0.45.37 adds an operator-only Spawn Ward and removes the blue spawn-town particle curtain. In Creative, place two Spawn Wards at opposite corners. Each dimension supports one independent pair. The entire height is covered, including the two corner columns. Right-click for coordinates. Break a corner to suspend the ward and replace it to resize. [Behaviour and checks](https://github.com/Cyberspectraa/CyberNpc/blob/082468185009db7207e175840274075a163aa750/docs/WILD_NPC_SPAWN_AREAS.md).
+
+Use the updated CyberLife.jar on both the server and its clients. The separate CyberServer mod does not need a change for this feature.
+
 ## Build on Windows
 
 Clone or pull the `development-no-actions` branch and run `build-local.bat`. Git and Temurin JDK 17 must be on PATH. CyberQuest may also require Python 3 for its texture generator; the launcher can install Pillow in an isolated local virtual environment if needed. The existing Gradle launchers verify official Gradle downloads.
