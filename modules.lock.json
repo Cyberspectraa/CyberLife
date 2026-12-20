@@ -1,13 +1,13 @@
 {
-  "release": "0.1.0-alpha.27",
+  "release": "0.1.0-alpha.28",
   "minecraft": "1.20.1",
   "forge": "47.4.10",
   "modules": [
     {
       "name": "CyberNpc",
       "id": "cybernpc",
-      "version": "0.45.41",
-      "commit": "8d0f25d7d8f87365348c73633a8824b2314ea6c7",
+      "version": "0.45.42",
+      "commit": "c25eb70db608dc4b42547a8de86ba65126587eb8",
       "gradle": "8.8",
       "jarPattern": "CyberNpc-*.jar"
     },
@@ -22,16 +22,16 @@
     {
       "name": "CyberClasses",
       "id": "cyberclasses",
-      "version": "0.2.1-alpha.17",
-      "commit": "161f575399e1c439073c0c0b3ee9ba5287633855",
+      "version": "0.2.1-alpha.18",
+      "commit": "7660ab022fd125453c12fa411ad4c1c24ae26b02",
       "gradle": "8.8",
       "jarPattern": "cyberclasses-*.jar"
     },
     {
       "name": "CyberQuest",
       "id": "cyberquest",
-      "version": "0.3.0-alpha.28",
-      "commit": "9cf3ac9d58d935f7eee67a97624608bb55399588",
+      "version": "0.3.0-alpha.29",
+      "commit": "75f7aad8b4a9d40a4869e08f4651cb9eabf2692f",
       "gradle": "8.8",
       "jarPattern": "CyberQuest-*.jar"
     }

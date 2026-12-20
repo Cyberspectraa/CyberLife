@@ -12,6 +12,7 @@ public class MergeMods {
     static final String MODS = "META-INF/mods.toml";
     static final String PACK = "pack.mcmeta";
     static final String MANIFEST = "META-INF/MANIFEST.MF";
+    static final String LOOT_INDEX = "data/forge/loot_modifiers/global_loot_modifiers.json";
     record Input(String id, String version, Path path) {}
     record Source(Input input, JarFile jar, ZipEntry entry) {}
 
@@ -45,6 +46,25 @@ public class MergeMods {
         }
     }
 
+    // All modules use Forge's one shared index. Accept only the two-field additive
+    // format used by these sources. Fail closed on unfamiliar JSON or replace=true.
+    static void collectLoot(JarFile jar, Set<String> modifiers) throws IOException {
+        String add = "\"replace\"\\s*:\\s*false";
+        String list = "\"entries\"\\s*:\\s*\\[([^\\]]*)\\]";
+        String comma = "\\s*,\\s*";
+        Matcher match = Pattern.compile("\\s*\\{\\s*(?:" + add + comma + list
+                + "|" + list + comma + add + ")\\s*\\}\\s*").matcher(read(jar, LOOT_INDEX));
+        if (!match.matches()) throw new IOException("Expected additive Forge loot index in " + jar.getName());
+        String contents = match.group(1) == null ? match.group(2) : match.group(1);
+        if (contents.isBlank()) return;
+        for (String value : contents.split(",", -1)) {
+            String entry = value.strip();
+            if (!entry.matches("\"[a-z0-9_.-]+:[a-z0-9_./-]+\""))
+                throw new IOException("Invalid Forge loot modifier ID in " + jar.getName());
+            modifiers.add(entry.substring(1, entry.length()-1));
+        }
+    }
+
     public static void main(String[] args) throws Exception {
         if (args.length != 14) throw new IllegalArgumentException("Expected output, version, and four id/version/JAR triples");
         Path output = Path.of(args[0]);
@@ -58,6 +78,7 @@ public class MergeMods {
         List<JarFile> opened = new ArrayList<>();
         Map<String, Source> entries = new TreeMap<>();
         Set<String> mixins = new TreeSet<>();
+        Set<String> modifiers = new LinkedHashSet<>();
         String header = null;
         StringBuilder metadata = new StringBuilder();
         try {
@@ -98,6 +119,10 @@ public class MergeMods {
                     JarEntry e = it.nextElement();
                     String name = e.getName();
                     if (e.isDirectory() || name.equals(MODS) || name.equals(PACK) || name.equalsIgnoreCase(MANIFEST)) continue;
+                    if (name.equals(LOOT_INDEX)) {
+                        collectLoot(jar, modifiers);
+                        continue;
+                    }
                     if (name.startsWith("/") || name.contains("\\") || Arrays.asList(name.split("/")).contains(".."))
                         throw new IOException("Unsafe entry: " + name);
                     String upper = name.toUpperCase(Locale.ROOT);
@@ -112,6 +137,12 @@ public class MergeMods {
             }
             if (!mixins.contains("cyberraces.mixins.json") || !entries.containsKey("cyberraces.refmap.json"))
                 throw new IOException("Missing CyberRaces mixin config or production refmap.");
+            StringJoiner loot = new StringJoiner(",", "{\"replace\":false,\"entries\":[", "]}\n");
+            for (String id : modifiers) {
+                String file = "data/" + id.replace(":", "/loot_modifiers/") + ".json";
+                if (!entries.containsKey(file)) throw new IOException("Missing Forge loot modifier: " + id);
+                loot.add("\"" + id + "\"");
+            }
             for (String id : IDS) {
                 String prefix = "com/cyberspectraa/" + id + "/";
                 if (entries.keySet().stream().noneMatch(n -> n.startsWith(prefix) && n.endsWith(".class")))
@@ -127,6 +158,7 @@ public class MergeMods {
             try (JarOutputStream out = new JarOutputStream(Files.newOutputStream(output),merged)) {
                 write(out,MODS,(header + "\n\n" + metadata).getBytes(StandardCharsets.UTF_8));
                 write(out,PACK,"{\"pack\":{\"description\":\"CyberLife gameplay resources\",\"pack_format\":15}}\n".getBytes(StandardCharsets.UTF_8));
+                if (!modifiers.isEmpty()) write(out, LOOT_INDEX, loot.toString().getBytes(StandardCharsets.UTF_8));
                 for (Map.Entry<String,Source> row : entries.entrySet()) {
                     JarEntry e = new JarEntry(row.getKey());
                     e.setTime(0);
@@ -138,7 +170,8 @@ public class MergeMods {
                 }
             }
             try (JarFile result = new JarFile(output.toFile())) {
-                if (result.size() != entries.size() + 3) throw new IOException("Unexpected merged entry count");
+                if (result.size() != entries.size() + (modifiers.isEmpty() ? 3 : 4))
+                    throw new IOException("Unexpected merged entry count");
                 read(result,MODS);
                 // Read each member to catch ZIP/stream errors before publishing.
                 for (Enumeration<JarEntry> it = result.entries(); it.hasMoreElements();) {

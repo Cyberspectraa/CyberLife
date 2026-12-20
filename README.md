@@ -2,6 +2,16 @@
 
 Minecraft Forge 1.20.1 / JDK 17. CyberLife combines CyberNpc, CyberRaces, CyberClasses and CyberQuest in one physical JAR; CyberServer stays separate. No GitHub Actions.
 
+## Class books, farewells and missed quests (alpha.28)
+
+The four class books have distinct covers. Each new eligible chest roll has a 1 in 8 chance to add one book. Lootr handles each player's inventory as usual. Existing loot stays as it is. [Book tiers, chest rules and testing](https://github.com/Cyberspectraa/CyberClasses/blob/7660ab022fd125453c12fa411ad4c1c24ae26b02/README.md#finding-books-in-survival).
+
+When one of the Main Seven sees the Rift, their escort can right-click them for a personal goodbye. Confirm to let them cross for everyone. Walking past, closing the dialogue or asking them to stay does not authorise departure. The NPC must reach the Rift. Town ward and workplace rules still apply. [Farewell steps](https://github.com/Cyberspectraa/CyberNpc/blob/c25eb70db608dc4b42547a8de86ba65126587eb8/docs/RIFT_ESCORTS.md).
+
+After departure, accepted unfinished quests for that character move to **Chronicle → Missed**, including for offline players when they return. Completed quests and undiscovered secrets stay as they were. [Multiplayer examples](https://github.com/Cyberspectraa/CyberQuest/blob/75f7aad8b4a9d40a4869e08f4651cb9eabf2692f/docs/MAIN_SEVEN_SECRET_QUESTS.md).
+
+Build from this version of CyberLife to combine the Forge loot indexes. Update both clients and the server. CyberServer stays separate and unchanged.
+
 ## Ward protection and upstairs beds (alpha.27)
 
 CyberNpc 0.45.41 protects NPCs and blocks inside an active ward. Players must step outside to fight monsters beyond the edge. Creative operators can still edit the town. [Combat, mining and exceptions](https://github.com/Cyberspectraa/CyberNpc/blob/8d0f25d7d8f87365348c73633a8824b2314ea6c7/docs/WILD_NPC_SPAWN_AREAS.md).
@@ -34,7 +44,7 @@ The output is `CyberLife.jar`. Install on both client and server, **instead of**
 
 The four source repositories remain authoritative. `modules.lock.json` pins each tested candidate's source commit, module version and Gradle version. Update a feature in its own repository, then advance the corresponding lock entry here and bump the CyberLife release. Builds fetch exact commits into isolated Git caches, build each feature with its original ForgeGradle/reobfuscation setup, and reuse previously successful module JARs by commit and SHA-256. Use `build-local.bat -Rebuild` to bypass the artifact cache.
 
-The packager preserves all four Forge mod IDs, asset namespaces, Java package names, networking, and dependency declarations; it merges the four mods.toml bodies, preserves the production MixinConfigs manifest and refmap, and rejects conflicting resources or unsupported nested/signed/modular JARs. Pack metadata is replaced with a shared format-15 resource description. No IDs are renamed. Forge will still show four internal gameplay mod entries; CyberLife is the one distributable file. No separate cyberlife registry namespace has been introduced.
+The packager preserves all four Forge mod IDs, asset namespaces, Java package names, networking, and dependency declarations. It combines the four mods.toml bodies and additive Forge global loot modifier indexes, preserves the production MixinConfigs manifest and refmap, and rejects conflicting resources or unsupported nested/signed/modular JARs. Pack metadata is replaced with a shared format-15 resource description. No IDs are renamed. Forge will still show four internal gameplay mod entries in the single CyberLife JAR.
 
 Existing feature source directories and CyberServer are not modified by builds. Failed work directories and module logs remain locally available for diagnosis; successful disposable build trees are cleaned up. Source pins are fixed, but upstream Gradle dependencies and downloaded generated assets may still change.
 
